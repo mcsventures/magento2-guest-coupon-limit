@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="mconnect" translate="label" sortOrder="900">
+            <label>M-Connect Media</label>
+        </tab>
+        <section id="mconnect_guest_coupon_limit" translate="label" type="text" sortOrder="230" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Guest Coupon Limit</label>
+            <tab>mconnect</tab>
+            <resource>Mconnect_GuestCouponLimit::config</resource>
+            <group id="general" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Guest Limit</label>
+                <comment>Applies the Uses per Customer field of a cart price rule to guest checkout. Only rules that need a coupon and have Uses per Customer above 0 are checked.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When set to No, guests can use a coupon as often as Magento allows today. Run bin/magento mconnect:guest-coupon-limit:backfill before you switch this on, so older orders count.</comment>
+                </field>
+                <field id="match_email" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Match by Email</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Count earlier orders with the same email address, guest or customer.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="normalize_email" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Treat Email Aliases as One Address</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Ignores letter case and anything after a plus sign (name+1@example.com), and dots in Gmail addresses (n.a.m.e@gmail.com).</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="match_email">1</field>
+                    </depends>
+                </field>
+                <field id="match_address" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Match by Shipping Address</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Also count earlier orders shipped to the same street, postcode and country. People who share a home or office will share the limit.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="check_at_order" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Check Again at Order Placement</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Guests often enter the email after the coupon. With Yes, an order over the limit is stopped with the message below and the guest has to remove the coupon.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="message" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message at Order Placement</label>
+                    <comment>Empty means the Magento text: The coupon code isn't valid. Verify the code and try again.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="check_at_order">1</field>
+                    </depends>
+                </field>
+                <field id="log_blocked" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Log Refused Coupons</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Writes rule ID, coupon code, order count and limit to var/log/guest_coupon_limit.log. No email address is logged.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="recording" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Coupon Use History</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Record Coupon Use</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Stores one row per order and coupon rule in the table mconnect_guest_coupon_usage: rule ID, order ID, coupon code and SHA-256 hashes of the email and shipping address. The limit can only count orders that are recorded here.</comment>
+                </field>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Keep History For (Days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A daily cron job deletes older rows. Orders older than this no longer count toward the limit.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

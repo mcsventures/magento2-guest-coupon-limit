@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="mconnect_guest_coupon_limit_purge" instance="Mconnect\GuestCouponLimit\Cron\PurgeUsage" method="execute">
+            <schedule>40 3 * * *</schedule>
+        </job>
+    </group>
+</config>

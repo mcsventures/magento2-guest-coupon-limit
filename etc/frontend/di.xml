@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\SalesRule\Model\Utility">
+        <plugin name="mconnect_guest_coupon_limit" type="Mconnect\GuestCouponLimit\Plugin\UtilityPlugin"/>
+    </type>
+    <type name="Magento\Quote\Model\QuoteManagement">
+        <plugin name="mconnect_guest_coupon_limit_submit" type="Mconnect\GuestCouponLimit\Plugin\QuoteManagementPlugin" sortOrder="10"/>
+    </type>
+</config>

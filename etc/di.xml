@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\GuestCouponLimit\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/guest_coupon_limit.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\GuestCouponLimit\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">guest_coupon_limit</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\GuestCouponLimit\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Mconnect\GuestCouponLimit\Model\LimitChecker">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GuestCouponLimit\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GuestCouponLimit\Observer\CheckBeforeSubmit">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GuestCouponLimit\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GuestCouponLimit\Observer\RecordUsage">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GuestCouponLimit\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GuestCouponLimit\Cron\PurgeUsage">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\GuestCouponLimit\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GuestCouponLimit\Console\Command\BackfillCommand">
+        <arguments>
+            <argument name="recorder" xsi:type="object">Mconnect\GuestCouponLimit\Model\UsageRecorder\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\GuestCouponLimit\Console\Command\CheckCommand">
+        <arguments>
+            <argument name="checker" xsi:type="object">Mconnect\GuestCouponLimit\Model\LimitChecker\Proxy</argument>
+            <argument name="usage" xsi:type="object">Mconnect\GuestCouponLimit\Model\ResourceModel\Usage\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnectGuestCouponLimitBackfill" xsi:type="object">Mconnect\GuestCouponLimit\Console\Command\BackfillCommand</item>
+                <item name="mconnectGuestCouponLimitCheck" xsi:type="object">Mconnect\GuestCouponLimit\Console\Command\CheckCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,25 @@
+{
+    "mconnect_guest_coupon_usage": {
+        "column": {
+            "usage_id": true,
+            "rule_id": true,
+            "order_id": true,
+            "coupon_code": true,
+            "email_hash": true,
+            "email_norm_hash": true,
+            "address_hash": true,
+            "is_guest": true,
+            "created_at": true
+        },
+        "index": {
+            "MCONNECT_GUEST_COUPON_USAGE_RULE_ID_EMAIL_HASH": true,
+            "MCONNECT_GUEST_COUPON_USAGE_RULE_ID_EMAIL_NORM_HASH": true,
+            "MCONNECT_GUEST_COUPON_USAGE_RULE_ID_ADDRESS_HASH": true,
+            "MCONNECT_GUEST_COUPON_USAGE_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MCONNECT_GUEST_COUPON_USAGE_ORDER_ID_RULE_ID": true
+        }
+    }
+}
