@@ -25,13 +25,19 @@ The result: anyone who checks out as a guest can use WELCOME10 on every order, w
 - Every error is caught and written to `var/log/guest_coupon_limit.log`. If the check itself fails, the coupon is allowed. Only a reached limit stops anything.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Guest Coupon Limit for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Guest Coupon Limit for Magento 2: Guest coupon limit settings](docs/guest-coupon-limit-settings.png)
-*Guest coupon limit settings*
+![Guest Coupon Limit for Magento 2: Guest limit settings](docs/guest-coupon-limit-settings.png)
+*Guest limit settings* Turn on the guest limit, choose how a returning guest is matched (email, email aliases, shipping address) and whether the limit is checked again when the order is placed.
 
-![Guest Coupon Limit for Magento 2: Cart price rule uses per customer](docs/cart-price-rule-uses-per-customer.png)
-*Cart price rule uses per customer*
+![Guest Coupon Limit for Magento 2: Uses per Customer on a cart price rule](docs/cart-price-rule-uses-per-customer.png)
+*Uses per Customer on a cart price rule* Core Magento applies Uses per Customer to logged-in customers only, as the note under the field says. With the module on, the same number also limits guests.
 
 ![Guest Coupon Limit for Magento 2, step by step](docs/flow.gif)
 
