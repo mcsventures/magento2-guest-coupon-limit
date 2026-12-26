@@ -154,6 +154,8 @@ Need a different rule, such as one coupon per phone number or per household? Our
 - Guest Cart Guard: [GitHub](https://github.com/mcsventures/magento2-guest-cart-guard), [product page](https://www.mconnectmedia.com/magento-2-guest-cart-guard.html)
 - Order Fraud Hold: [GitHub](https://github.com/mcsventures/magento2-order-fraud-hold), [product page](https://www.mconnectmedia.com/magento-2-order-fraud-hold.html)
 
+- Order Comment Author: [GitHub](https://github.com/mcsventures/magento2-order-comment-author) | [Product page](https://www.mconnectmedia.com/magento-2-order-comment-author.html)
+
 All our Magento 2 extensions: [https://www.mconnectmedia.com/magento-2-extensions.html](https://www.mconnectmedia.com/magento-2-extensions.html)
 
 ## License
