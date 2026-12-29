@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Fixed: after a refused coupon, a guest who corrected the email or entered another valid coupon still got the "coupon code isn't valid" message on the first Place Order. The order now goes through. The limit is still checked at order placement.
+
 ## 1.0.0 - 2026-12-25
 - First release.
 - Applies the Uses per Customer field of cart price rules to guest checkout. Only rules that need a coupon and have Uses per Customer above 0 are checked.

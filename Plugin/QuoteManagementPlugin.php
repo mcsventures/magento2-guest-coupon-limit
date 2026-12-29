@@ -48,7 +48,10 @@ class QuoteManagementPlugin
             && $this->config->isCheckAtOrder($quote->getStoreId())
         ) {
             $this->checker->clearRefused((int)$quote->getId());
-            throw new LocalizedException(__($this->config->getMessage($quote->getStoreId())));
+            // Core empties the coupon of a refused cart. A coupon on it now was accepted later (other email or code).
+            if ((string)$quote->getCouponCode() === '') {
+                throw new LocalizedException(__($this->config->getMessage($quote->getStoreId())));
+            }
         }
         return $proceed($quote, $orderData);
     }
