@@ -3,7 +3,7 @@
     "description": "Makes the Uses per Customer limit of Magento 2 cart price rules apply to guest checkout, by email (with alias handling) and optionally by shipping address.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "coupon", "cart-price-rule", "guest-checkout", "promotion"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {

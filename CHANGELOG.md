@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 - 2027-01-01
 - Fixed: after a refused coupon, a guest who corrected the email or entered another valid coupon still got the "coupon code isn't valid" message on the first Place Order. The order now goes through. The limit is still checked at order placement.
 
 ## 1.0.0 - 2026-12-25
