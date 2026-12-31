@@ -85,8 +85,9 @@ Magento cron must run for the history cleanup.
 
 ## Install with Composer
 
+The module is on [Packagist](https://packagist.org/packages/mconnect/module-guest-coupon-limit), so Composer finds it without extra settings.
+
 ```bash
-composer config repositories.magento2-guest-coupon-limit vcs https://github.com/mcsventures/magento2-guest-coupon-limit
 composer require mconnect/module-guest-coupon-limit:^1.0
 bin/magento module:enable Mconnect_GuestCouponLimit
 bin/magento setup:upgrade
